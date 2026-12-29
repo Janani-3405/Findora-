@@ -1,0 +1,36 @@
+.community-stats {
+  background: #172554;
+  color: #ffffff;
+  padding: 36px 8%;
+}
+
+.community-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  text-align: center;
+}
+
+.community-stat-item h3 {
+  font-size: 34px;
+  font-weight: 800;
+  color: #60a5fa;
+  margin-bottom: 4px;
+}
+
+.community-stat-item p {
+  font-size: 14px;
+  color: #cbd5e1;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .community-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 16px;
+  }
+
+  .community-stat-item h3 {
+    font-size: 28px;
+  }
+}

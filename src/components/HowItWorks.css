@@ -1,0 +1,49 @@
+.how-it-works {
+  padding: 80px 8%;
+  text-align: center;
+  background-color: white;
+}
+
+.how-it-works h2 {
+  font-size: 32px;
+  color: #172554;
+  margin-bottom: 10px;
+}
+
+.how-it-works > p {
+  color: #64748b;
+  margin-bottom: 45px;
+}
+
+.steps-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.step-card {
+  padding: 35px 25px;
+  background-color: #f8fbff;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.step-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.step-icon {
+  font-size: 45px;
+  margin-bottom: 20px;
+}
+
+.step-card h3 {
+  color: #172554;
+  margin-bottom: 15px;
+}
+
+.step-card p {
+  color: #64748b;
+  line-height: 1.6;
+}
