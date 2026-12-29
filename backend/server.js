@@ -11,7 +11,33 @@ const notificationRoutes = require("./routes/notificationRoutes");
 const app = express();
 
 // Middleware
-app.use(cors());
+const allowedOrigins = (process.env.CLIENT_URL || "")
+  .split(",")
+  .map((origin) => origin.trim().replace(/\/$/, ""))
+  .filter(Boolean);
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      // Allow requests with no origin (curl, mobile apps, health checks)
+      // or when CLIENT_URL is not restricted yet
+      if (!origin || allowedOrigins.length === 0) {
+        return callback(null, true);
+      }
+      const normalized = origin.replace(/\/$/, "");
+      if (
+        allowedOrigins.includes("*") ||
+        allowedOrigins.includes(normalized)
+      ) {
+        return callback(null, true);
+      }
+      const corsError = new Error(`CORS blocked for origin: ${origin}`);
+      corsError.status = 403;
+      return callback(corsError);
+    },
+    credentials: true,
+  })
+);
 app.use(express.json({ limit: "5mb" }));
 app.use(express.urlencoded({ extended: true, limit: "5mb" }));
 
